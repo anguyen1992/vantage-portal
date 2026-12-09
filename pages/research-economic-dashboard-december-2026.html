@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic Dashboard &mdash; December 2026 | Vantage Wealth Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f0; --panel:#ffffff; --ink:#0d1b2a; --muted:#8a8579;
+  --rule:#e8e3d6; --rule2:#d8d2c4; --band:#f5f1e8;
+  --accent:#b8954b; --green:#4d7a3a; --amber:#b8853a; --red:#a83a3a;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.55;
+  font-feature-settings:"tnum" 1;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px 90px}
+.num,.tbl .num,.ax{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+
+/* masthead */
+.mast{border-bottom:2px solid var(--accent);padding:26px 0 14px;margin-bottom:34px}
+.back{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:16px}
+.back:hover{color:var(--accent)}
+.mast__kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 10px}
+.mast h1{font-family:var(--serif);font-weight:600;font-size:52px;
+  line-height:1.05;letter-spacing:-.015em;margin:0 0 14px}
+.stamp{display:flex;flex-wrap:wrap;gap:0 26px;font-family:var(--mono);
+  font-size:11.5px;color:var(--muted)}
+.stamp b{color:var(--ink);font-weight:500}
+
+/* section scaffolding */
+section{margin:0 0 52px}
+.eyebrow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  border-top:2px solid var(--accent);padding-top:9px;margin:0 0 20px}
+.eyebrow h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0}
+.eyebrow .asat{font-family:var(--mono);font-size:11px;color:var(--muted);
+  white-space:nowrap}
+.lede{font-family:var(--serif);font-size:22px;line-height:1.5;
+  max-width:70ch;margin:0 0 18px}
+p{margin:0 0 14px}
+.note{color:var(--muted);font-size:13px}
+
+/* signal board (signature) */
+.boardlab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin:0 0 7px}
+.board + .boardlab{margin-top:26px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:1px solid var(--rule);
+  background:var(--panel)}
+.sig{padding:14px 13px 16px;border-left:1px solid var(--rule);position:relative}
+.sig:first-child{border-left:0}
+.sig::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--rule2)}
+.sig--green::before{background:var(--green)} .sig--amber::before{background:var(--amber)}
+.sig--red::before{background:var(--red)}
+.sig__top{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.sig h3{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:0;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--rule2);flex:none}
+.sig--green .dot{background:var(--green)} .sig--amber .dot{background:var(--amber)}
+.sig--red .dot{background:var(--red)}
+.sig__read{font-family:var(--serif);font-size:17px;line-height:1.18;font-weight:500;margin:0 0 9px}
+.sig__spark{color:var(--rule2);margin-bottom:8px;min-height:20px}
+.sig--green .sig__spark{color:var(--green)} .sig--amber .sig__spark{color:var(--amber)}
+.sig--red .sig__spark{color:var(--red)}
+.sig__note{font-size:11px;line-height:1.42;color:var(--muted);margin:0}
+
+/* changed list */
+.changed{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.changed li{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:14px 0;
+  border-bottom:1px solid var(--rule);align-items:baseline}
+.changed .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.changed p{margin:0}
+
+/* charts */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.grid2 > .span2{grid-column:1 / -1}
+figure{margin:0;background:var(--panel);border:1px solid var(--rule);padding:18px 20px 14px}
+figcaption{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45}
+figure h3{font-size:13.5px;font-weight:600;margin:0 0 2px}
+.chart{width:100%;height:auto;display:block;margin:6px 0 2px}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .div{stroke:var(--rule2);stroke-width:1;stroke-dasharray:2 3}
+.ax{font-size:10px;fill:var(--muted)}
+.ax.sm{font-size:9px}
+.num.lg{font-family:var(--mono);font-size:14px;font-weight:600;fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);
+  vertical-align:top}
+.tbl thead th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.tbl .num{text-align:right;padding-right:16px;white-space:nowrap}
+.tbl .strong{font-weight:600}
+.tbl--cb th[scope=row]{font-weight:600;width:38%}
+.tbl--cb .note{display:block;font-weight:400;margin-top:3px;max-width:62ch}
+.bias{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid currentColor;white-space:nowrap;font-weight:600}
+.bias--hold{color:var(--muted)} .bias--tight{color:var(--red)} .bias--ease{color:var(--green)}
+.bias--lean{color:var(--amber)}
+.pos{color:var(--green)} .neg{color:var(--red)} .dim{color:var(--rule2)}
+.bar{display:block;width:78px;height:6px;background:var(--band);position:relative}
+.bar__f{display:block;height:6px}
+.bar__f--pos{background:var(--green)} .bar__f--neg{background:var(--red)}
+.barcell{width:90px;padding-top:14px}
+.mkts{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mkt h4,.cb__grp h4,.vb__grp h4{font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px;font-weight:700}
+.tbl--mkt th[scope=row]{font-weight:400;padding-right:8px}
+
+/* lights */
+.light{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;
+  background:var(--rule2);vertical-align:baseline}
+.light--g{background:var(--green)} .light--a{background:var(--amber)} .light--r{background:var(--red)}
+.cb{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;background:var(--panel);
+  border:1px solid var(--rule);padding:20px 22px}
+.cb ul{list-style:none;margin:0;padding:0;font-size:13.5px}
+.cb li{padding:5px 0;border-bottom:1px solid var(--rule)}
+.cb li:last-child{border-bottom:0}
+.cb__overall{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:14px;
+  display:flex;align-items:center;gap:12px}
+.cb__overall b{font-size:15px;white-space:nowrap}
+.cb__overall .light{flex-shrink:0;margin-right:0}
+.cb__overall .note{flex:1;min-width:0}
+.vb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.tbl--vb th[scope=row]{font-weight:500;width:52%}
+.tbl--vb .note{font-size:11.5px;line-height:1.4;padding-left:0}
+.tbl--vb td.num{padding-right:12px;width:24%}
+
+/* risks */
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.risk{padding:15px 0;border-bottom:1px solid var(--rule)}
+.risk h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.risk h4 span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;padding:1px 7px;margin-right:9px;border:1px solid currentColor}
+.risk--hi h4 span{color:var(--red)} .risk--md h4 span{color:var(--amber)}
+.risk--lo h4 span{color:var(--green)}
+.risk p{margin:0;font-size:13px;color:var(--muted)}
+
+/* calendar */
+.cal{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--ink)}
+.cal div{flex:1 1 150px;padding:13px 16px 15px;border-bottom:1px solid var(--rule);
+  border-right:1px solid var(--rule)}
+.cal div:last-child{border-right:0}
+.cal .d{font-family:var(--mono);font-size:12px;color:var(--muted);display:block}
+.cal .e{font-size:13.5px;font-weight:500}
+
+footer{border-top:1px solid var(--ink);padding-top:16px;font-size:12px;color:var(--muted)}
+footer p{max-width:none}
+
+@media(max-width:1000px){
+  .barcell,.tbl--mkt thead th:last-child{display:none}
+  .board{grid-template-columns:repeat(4,1fr)}
+  .sig{border-left:1px solid var(--rule)}
+  .sig:nth-child(4n+1){border-left:0}
+  .sig:nth-child(n+5){border-top:1px solid var(--rule)}
+  .mkts,.cb,.vb{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .wrap{padding:0 18px 60px}
+  .eyebrow{flex-wrap:wrap}
+  .eyebrow .asat{white-space:normal}
+  .tbl--cb{min-width:520px}
+  .tbl thead th{white-space:normal}
+  .tbl .num{padding-right:8px}
+  figure{padding:16px 14px 12px}
+  .mast h1{font-size:36px}
+  .board,.grid2,.mkts,.cb,.vb,.risks{grid-template-columns:1fr}
+  .sig{border-left:0;border-top:1px solid var(--rule)}
+  .sig:first-child{border-top:0}
+  .changed li{grid-template-columns:1fr;gap:4px}
+  .cb__overall{flex-wrap:wrap}
+  .cb__overall .note{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <a class="back" href="./research-economic-dashboard.html">&larr; Economic Dashboard editions</a>
+  <p class="mast__kicker">Vantage Wealth Management &middot; Investment Data Portal &middot; Research</p>
+  <h1>Economic Dashboard</h1>
+  <div class="stamp">
+    <span>As at <b>30 November 2026</b></span>
+    <span>Edition <b>December 2026</b></span>
+    <span>Owner <b>Anthony Nguyen</b></span>
+    <span>Next refresh <b>early January 2027</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow"><h2>Signal board</h2><span class="asat">seven drivers, Australia and global</span></div>
+  <p class="boardlab">Australia</p>
+  <div class="board"><article class="sig sig--red"><div class="sig__top"><span class="dot"></span><h3>Growth</h3></div><p class="sig__read">Weakening</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L12.0,11.4 L23.0,8.6 L34.0,3.8 L45.0,4.8 L56.0,9.5 L67.0,10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="10.5" r="2" fill="currentColor"/></svg></div><p class="sig__note">Q3 GDP +0.3% q/q, 1.9% y/y; MS 1.3% for 2027</p></article><article class="sig sig--red"><div class="sig__top"><span class="dot"></span><h3>Inflation</h3></div><p class="sig__read">Re-accelerating</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L7.0,12.9 L13.0,12.9 L19.0,13.7 L25.0,6.3 L31.0,9.6 L37.0,11.2 L43.0,12.9 L49.0,15.4 L55.0,11.2 L61.0,8.8 L67.0,3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="3.8" r="2" fill="currentColor"/></svg></div><p class="sig__note">Headline 4.9% in Oct; trimmed mean 3.8%</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Policy</h3></div><p class="sig__read">On hold at 4.85%</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L6.5,16.2 L12.0,16.2 L17.5,13.7 L23.0,11.2 L28.5,11.2 L34.0,8.8 L39.5,8.8 L45.0,8.8 L50.5,8.8 L56.0,6.3 L61.5,6.3 L67.0,3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="3.8" r="2" fill="currentColor"/></svg></div><p class="sig__note">Hold priced for 8 Dec; 0.33 points of cuts over 12 months</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Rates</h3></div><p class="sig__read">Lower</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L6.5,13.1 L12.0,11.6 L17.5,13.1 L23.0,8.4 L28.5,6.9 L34.0,11.6 L39.5,13.1 L45.0,10.0 L50.5,6.9 L56.0,3.8 L61.5,6.9 L67.0,10.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="10.9" r="2" fill="currentColor"/></svg></div><p class="sig__note">10yr about 4.84% at month end, -28bp</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Commodities</h3></div><p class="sig__read">Lower, iron ore steady</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,4.5 L14.2,3.8 L27.4,9.9 L40.6,9.0 L53.8,13.8 L67.0,16.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="16.2" r="2" fill="currentColor"/></svg></div><p class="sig__note">Gold -6.4%, Brent -17.1%; Dalian iron ore +0.5%</p></article><article class="sig sig--red"><div class="sig__top"><span class="dot"></span><h3>Earnings</h3></div><p class="sig__read">Downgrades</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,3.8 L34.0,5.7 L67.0,16.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="16.2" r="2" fill="currentColor"/></svg></div><p class="sig__note">FY27 EPS growth 5.2% from 6.9%; revision ratio -15.3%</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Markets</h3></div><p class="sig__read">Flat, technology led</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,8.6 L12.0,11.3 L23.0,16.2 L34.0,10.0 L45.0,3.8 L56.0,9.8 L67.0,7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="7.3" r="2" fill="currentColor"/></svg></div><p class="sig__note">ASX 200 +0.6% TR in Nov; technology +14.1%, energy -6.1%</p></article></div>
+  <p class="boardlab">Global</p>
+  <div class="board"><article class="sig sig--green"><div class="sig__top"><span class="dot"></span><h3>Growth</h3></div><p class="sig__read">Resilient</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,3.8 L34.0,16.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34.0,16.2 L67.0,6.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/><circle cx="67.0" cy="6.9" r="2" fill="currentColor"/></svg></div><p class="sig__note">US Q3 GDP revised to 4.3% annualised; Oct payrolls +165k</p></article><article class="sig sig--red"><div class="sig__top"><span class="dot"></span><h3>Inflation</h3></div><p class="sig__read">Elevated</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L67.0,3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="3.8" r="2" fill="currentColor"/></svg></div><p class="sig__note">October CPI: euro area 4.0%, UK 3.6%; US +0.4% m/m</p></article><article class="sig sig--red"><div class="sig__top"><span class="dot"></span><h3>Policy</h3></div><p class="sig__read">Tightening</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,3.8 L6.5,3.8 L12.0,16.2 L17.5,16.2 L23.0,16.2 L28.5,16.2 L34.0,16.2 L39.5,16.2 L45.0,16.2 L50.5,16.2 L56.0,16.2 L61.5,3.8 L67.0,3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="3.8" r="2" fill="currentColor"/></svg></div><p class="sig__note">BoE raised to 4.00%; Fed rise on 9 Dec about 90% priced</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Rates</h3></div><p class="sig__read">Flat, volatile</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,14.2 L10.4,16.2 L19.9,12.5 L29.3,11.4 L38.7,8.7 L48.1,3.8 L57.6,7.1 L67.0,7.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="7.1" r="2" fill="currentColor"/></svg></div><p class="sig__note">US 10yr 4.92% at month end; 5.15% on 13 Nov</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Commodities</h3></div><p class="sig__read">Energy lower</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,16.2 L12.0,4.9 L23.0,13.6 L34.0,9.7 L45.0,6.9 L56.0,3.8 L67.0,9.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="9.6" r="2" fill="currentColor"/></svg></div><p class="sig__note">Brent -17.1% to about US$91; S&amp;P GSCI -7.4% in AUD</p></article><article class="sig sig--green"><div class="sig__top"><span class="dot"></span><h3>Earnings</h3></div><p class="sig__read">Strong, Mag 7 lagging</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1,10 L67,10" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 3"/></svg></div><p class="sig__note">S&amp;P 500 Q3 EPS +32.9%; Mag 7 +27.0%</p></article><article class="sig sig--amber"><div class="sig__top"><span class="dot"></span><h3>Markets</h3></div><p class="sig__read">AI sell-down</p><div class="sig__spark"><svg class="spark" viewBox="0 0 68 20" width="68" height="20" aria-hidden="true"><path d="M1.0,11.6 L12.0,16.2 L23.0,5.5 L34.0,3.8 L45.0,4.2 L56.0,4.9 L67.0,7.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="67.0" cy="7.0" r="2" fill="currentColor"/></svg></div><p class="sig__note">S&amp;P 500 -3.1% in USD; MSCI World ex Aus -3.3% hedged</p></article></div>
+  <p class="note" style="margin-top:10px">Sparklines, oldest to latest. Australia: real GDP growth year on year, March 2025 to September 2026; headline CPI, November 2025 to October 2026; cash rate, November 2025 to November 2026; 10 year yield, November 2025 to November 2026; iron ore 62% CFR, December 2025 to October 2026 (not extended, as November is reported on the Dalian contract); FY27 consensus EPS growth, September to November; ASX 200, quarter ends to October (not extended). Global: IMF world growth 2025 to 2027 (2027 dashed); IMF world CPI 2025 to 2026; Fed funds upper bound, October 2025 to October 2026; US 10 year, Brent and S&amp;P 500 from December 2025 to November 2026. Sources: Morgan Stanley, ABS, RBA, IMF, Federal Reserve, BEA, FactSet.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>What changed this month</h2><span class="asat">November 2026</span></div>
+  <ul class="changed">
+    <li><span class="tag">RBA</span><p>The RBA raised the cash rate 25 basis points to 4.85% on 3 November on a six to three vote,
+      its fifth increase of 2026, and dropped the line from its September statement about raising rates further if needed. Weaker
+      jobs data later in the month moved pricing toward a peak. ASX futures on 1 December priced no change on 8 December, a 50% chance
+      of a cut by June 2027 and 91% by July, and overnight index swaps priced a net 0.33 percentage points of cuts over 12 months. The
+      November Statement on Monetary Policy has trimmed mean inflation returning to 2.9% by December 2027. NAB's 23 November
+      Forward View sees 4.85% as the peak, with a first cut in August 2027 and the cash rate at 4.35% by December 2027.</p></li>
+    <li><span class="tag">Inflation</span><p>Headline CPI rose to 4.9% in the year to October from 4.3% in September, with prices up
+      0.5% in the month and automotive fuel up 6.2%. The trimmed mean rose to 3.8% from 3.6%, after a 0.5% monthly rise against
+      a 0.3% forecast. Both readings were above consensus of 4.8% and 3.6%. Inflation excluding volatile items and travel was 3.9%. Morgan Stanley's 1 December forecasts have the trimmed
+      mean at 3.6% by December 2026 and 2.8% by December 2027, with headline at 4.6% and 2.6%.</p></li>
+    <li><span class="tag">Growth</span><p>GDP grew 0.3% in the September quarter, below the 0.5% expected, and 1.9% over the year,
+      the slowest annual pace since the March quarter of 2025. Private business investment rose 6.6%, driven by data centres and
+      energy infrastructure, while net trade detracted 0.9 points as much of that equipment was imported. Household consumption rose
+      0.5%, all of it in essentials, and the saving ratio fell to 5.1%. MacroBusiness estimates GDP per person fell in the quarter.</p></li>
+    <li><span class="tag">Jobs and business</span><p>Unemployment rose to 4.9% in October from 4.7% as employment fell 43,600, a second
+      consecutive monthly fall after 36,400 in September. The unrounded rate was 4.86%, participation fell to 66.6%, its lowest since March 2024, and trend employment growth has
+      slowed to about 7,000 a month from 30,000 in June. NAB notes part of the rise came from the incoming survey group, and
+      underemployment edged down to 6.2%. NAB's Spend Trend showed household spending fell 0.2% in October, the first fall since April. NAB business
+      conditions fell to minus 1.6 and confidence to minus 15.3 in October, while Westpac Melbourne Institute consumer confidence fell
+      to 78 in November from 80. Housing credit grew 0.4% and business credit 0.6% in October.</p></li>
+    <li><span class="tag">Housing</span><p>Cotality's capital city index fell 1.7% in November, its largest monthly fall on record,
+      taking values 10% below the February peak. Brisbane fell 3.0%, Perth 2.5% and Sydney 2.0%. Sales are 27.6% lower than a year
+      earlier and the last weekend of November recorded the weakest auction clearance rates since the pandemic. New housing loan commitments fell 15.5% in the September quarter, led by a 32.3% fall in investor lending, and building
+      approvals fell 1.1% in October. NAB now expects a 14% peak to trough fall in capital city values (previously 11%), with a floor in mid 2027.</p></li>
+    <li><span class="tag">Central banks</span><p>The Bank of England raised Bank Rate 25 basis points to 4.00% on 5 November on an
+      eight to one vote, with Catherine Mann voting for 50, its first increase in more than three years. The Federal Reserve did not
+      meet, and a higher than expected October CPI lifted futures pricing for a rise on 9 December to about 90%. The PBoC moved its
+      main policy rate to a 1.25% overnight reverse repo from 2 November and held loan prime rates for an eighteenth month. The ECB,
+      Bank of Japan, Bank of Canada and RBNZ did not meet.</p></li>
+    <li><span class="tag">Bonds and currency</span><p>The US 10 year fell to 4.84% in the 5 November sell-off, rose to about 5.15%
+      on 13 November after the CPI release and closed the month near 4.92%, little changed. The Australian 10 year fell about 28
+      basis points to 4.84% after the jobs data, and the AusBond Composite returned 1.8%. The Australian dollar fell 6.0% to US 66.5
+      cents, reaching a 2026 low of US 66.6 cents intraday on 19 November, as US and Australian rate expectations moved apart. NAB's FX strategists now see a US 65 to 70 cent range.</p></li>
+    <li><span class="tag">Technology</span><p>US technology extended October's losses. The midterm results raised the prospect of
+      tighter rules on data centre construction, and Nvidia's board announced on 12 November that Jensen Huang had resigned, before
+      reinstating him on 23 November. From 30 September to 30 November the Nasdaq 100 fell 11.0% and Nvidia 33.2%, while the S&amp;P
+      500 excluding technology and communication services rose 6.6%. Huang appears before a Senate hearing on 3 December.</p></li>
+    <li><span class="tag">Commodities</span><p>Brent fell 17.1% to about US$91 a barrel and is still 50.7% higher for the calendar
+      year. Gold fell 6.4% to US$3,654 an ounce, 16.0% lower for the year, and COMEX copper fell 15.4%. Newcastle thermal coal rose
+      2.9% and Dalian iron ore was little changed (+0.5%). The S&amp;P GSCI fell 7.4% in Australian dollars.</p></li>
+    <li><span class="tag">Australian equities</span><p>The S&amp;P/ASX 200 Accumulation Index returned 0.6% to close at 8,929.
+      Technology (+14.1%) and industrials (+4.8%) led, with NextDC up 66.6%, WiseTech 42.1% and Xero 20.8%, while energy fell 6.1%.
+      Mid caps rose 1.2%, large caps fell 0.2% and small caps 1.5%, and small resources have fallen 19.7% over three months.</p></li>
+    <li><span class="tag">Global equities</span><p>The S&amp;P 500 fell 3.1% in US dollars, its worst November since 2008, and the
+      Nasdaq 3.8%. In local currency the Nikkei fell 5.1% and the Hang Seng 1.7%. The weaker Australian dollar meant MSCI World ex
+      Australia returned 2.1% unhedged and minus 3.3% hedged. With results complete, FactSet puts September quarter S&amp;P 500
+      earnings growth at 32.9%, with the Magnificent 7 at 27.0% against 32.6% for the other 493.</p></li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Australia</h2><span class="asat">RBA, ABS, Cotality &middot; to 30 Nov 2026</span></div>
+  <div class="grid2">
+    <figure>
+      <h3>RBA cash rate</h3>
+      <svg viewBox="0 0 700 178" class="chart" role="img" aria-label="RBA cash rate"><line class="grid" x1="46" y1="150.0" x2="700" y2="150.0"/><text class="ax" x="40" y="153.5" text-anchor="end">3.25</text><line class="grid" x1="46" y1="107.3" x2="700" y2="107.3"/><text class="ax" x="40" y="110.8" text-anchor="end">3.75</text><line class="grid" x1="46" y1="64.7" x2="700" y2="64.7"/><text class="ax" x="40" y="68.2" text-anchor="end">4.25</text><line class="grid" x1="46" y1="22.0" x2="700" y2="22.0"/><text class="ax" x="40" y="25.5" text-anchor="end">4.75</text><line x1="410.9" y1="8" x2="410.9" y2="152" stroke="var(--muted)" stroke-dasharray="2 3"/><path d="M46.0,98.8 L67.5,98.8 L67.5,120.1 L88.9,120.1 L88.9,120.1 L110.4,120.1 L110.4,120.1 L131.9,120.1 L131.9,120.1 L153.3,120.1 L153.3,120.1 L174.8,120.1 L174.8,120.1 L196.3,120.1 L196.3,98.8 L217.7,98.8 L217.7,77.5 L239.2,77.5 L239.2,77.5 L260.7,77.5 L260.7,56.1 L282.1,56.1 L282.1,56.1 L303.6,56.1 L303.6,56.1 L325.1,56.1 L325.1,56.1 L346.5,56.1 L346.5,34.8 L368.0,34.8 L389.5,34.8 L410.9,34.8 L410.9,13.4 L432.4,13.4" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="357.3" cy="34.8" r="3.6" fill="var(--red)"/><text class="ax sm" x="346.5" y="26.8" text-anchor="middle" fill="var(--red)">4.60%, 29 Sep</text><circle cx="410.9" cy="13.4" r="3.6" fill="var(--red)"/><text class="ax sm" x="440" y="38" fill="var(--red)">4.85%, 3 Nov</text><text class="ax" x="56.7" y="166" text-anchor="middle">Jul 25</text><text class="ax" x="185.5" y="166" text-anchor="middle">Jan 26</text><text class="ax" x="314.3" y="166" text-anchor="middle">Jul</text><text class="ax" x="443.1" y="166" text-anchor="middle">Jan 27</text><text class="ax" x="571.9" y="166" text-anchor="middle">Jul</text><text class="ax" x="679.3" y="166" text-anchor="middle">Dec 27</text><path d="M432.4,13.4 L464.6,12.6 L486.1,16.0 L507.6,22.0 L550.5,24.6 L572.0,33.1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/><circle cx="572.0" cy="33.1" r="3.2" fill="var(--accent)"/><text class="ax sm" x="580" y="37.1" fill="var(--accent)">4.62%, Jul 27</text></svg>
+      <div class="key"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--accent)"></i>ASX futures, 1 Dec</span></div>
+      <figcaption>Five increases in 2026 have taken the cash rate from 3.60% to 4.85%, the latest on 3 November. ASX 30 day
+      interbank futures on 1 December imply 4.86% in February, 4.75% by April and 4.62% by July 2027, when a cut is 91% priced.
+      Morgan Stanley's 1 December forecasts hold the cash rate at 4.85% through June 2027, then 4.60% in the September quarter and
+      4.35% by December 2027. NAB expects a first cut in August 2027 and the same 4.35% by December 2027.</figcaption>
+    </figure>
+    <figure>
+      <h3>Inflation, year on year</h3>
+      <svg viewBox="0 0 700 178" class="chart" role="img" aria-label="Australian inflation"><rect x="46" y="107.33" width="644" height="42.67" fill="var(--band)"/><line class="grid" x1="46" y1="150.0" x2="700" y2="150.0"/><text class="ax" x="40" y="153.5" text-anchor="end">2.0</text><line class="grid" x1="46" y1="128.7" x2="700" y2="128.7"/><text class="ax" x="40" y="132.2" text-anchor="end">2.5</text><line class="grid" x1="46" y1="107.3" x2="700" y2="107.3"/><text class="ax" x="40" y="110.8" text-anchor="end">3.0</text><line class="grid" x1="46" y1="86.0" x2="700" y2="86.0"/><text class="ax" x="40" y="89.5" text-anchor="end">3.5</text><line class="grid" x1="46" y1="64.7" x2="700" y2="64.7"/><text class="ax" x="40" y="68.2" text-anchor="end">4.0</text><line class="grid" x1="46" y1="43.3" x2="700" y2="43.3"/><text class="ax" x="40" y="46.8" text-anchor="end">4.5</text><line class="grid" x1="46" y1="22.0" x2="700" y2="22.0"/><text class="ax" x="40" y="25.5" text-anchor="end">5.0</text><path d="M46.0,90.3 L104.5,73.2 L163.1,73.2 L221.6,77.5 L280.2,39.1 L338.7,56.1 L397.3,64.7 L455.8,73.2 L514.4,86.0 L572.9,64.7 L631.5,51.9 L690.0,26.3" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M46.0,98.8 L104.5,94.5 L163.1,94.5 L221.6,94.5 L280.2,94.5 L338.7,90.3 L397.3,86.0 L455.8,81.7 L514.4,81.7 L572.9,81.7 L631.5,81.7 L690.0,73.2" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/><text class="ax" x="46.0" y="166" text-anchor="middle">Nov 25</text><text class="ax" x="163.1" y="166" text-anchor="middle">Jan 26</text><text class="ax" x="338.7" y="166" text-anchor="middle">Apr</text><text class="ax" x="514.4" y="166" text-anchor="middle">Jul</text><text class="ax" x="690.0" y="166" text-anchor="middle">Oct</text><text class="ax" x="52" y="120.1">target band</text></svg>
+      <div class="key"><span><i style="background:var(--ink)"></i>Headline CPI</span>
+        <span><i style="background:var(--accent)"></i>Trimmed mean</span></div>
+      <figcaption>Headline rose to 4.9% in October, the highest on this chart, from 4.3% in September. The monthly trimmed mean
+      rose to 3.8%, its fourth step up this year from 3.3% in the March quarter. Morgan Stanley's 1 December forecasts have the
+      trimmed mean at 3.6% by December 2026 and 2.8% by December 2027, and NAB has 3.6% and 2.9%, with headline at 4.3% and 2.8%. Monthly series from Morgan Stanley's economic indicator heatmap.</figcaption>
+    </figure>
+    <figure>
+      <h3>Unemployment rate</h3>
+      <svg viewBox="0 0 700 178" class="chart" role="img" aria-label="Unemployment rate"><line class="grid" x1="46" y1="150.0" x2="700" y2="150.0"/><text class="ax" x="40" y="153.5" text-anchor="end">3.90</text><line class="grid" x1="46" y1="118.0" x2="700" y2="118.0"/><text class="ax" x="40" y="121.5" text-anchor="end">4.25</text><line class="grid" x1="46" y1="86.0" x2="700" y2="86.0"/><text class="ax" x="40" y="89.5" text-anchor="end">4.60</text><line class="grid" x1="46" y1="54.0" x2="700" y2="54.0"/><text class="ax" x="40" y="57.5" text-anchor="end">4.95</text><line class="grid" x1="46" y1="22.0" x2="700" y2="22.0"/><text class="ax" x="40" y="25.5" text-anchor="end">5.30</text><path d="M46.0,113.4 L92.0,131.7 L138.0,131.7 L184.0,113.4 L230.0,113.4 L276.0,95.1 L322.0,104.3 L368.0,95.1 L414.0,95.1 L460.0,76.9 L506.0,76.9 L552.0,58.6" fill="none" stroke="var(--ink)" stroke-width="2"/><text class="ax" x="46.0" y="166" text-anchor="middle">Nov 25</text><text class="ax" x="138.0" y="166" text-anchor="middle">Jan 26</text><text class="ax" x="276.0" y="166" text-anchor="middle">Apr</text><text class="ax" x="414.0" y="166" text-anchor="middle">Jul</text><text class="ax" x="552.0" y="166" text-anchor="middle">Oct</text><path d="M552.0,58.6 L644.0,76.9" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/><circle cx="644.0" cy="76.9" r="3.2" fill="var(--amber)"/><text class="ax sm" x="638.0" y="90.9" text-anchor="end" fill="var(--amber)">MS Q4 26: 4.7</text><path d="M552.0,58.6 L690.0,31.1" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/><circle cx="690.0" cy="31.1" r="3.2" fill="var(--red)"/><text class="ax sm" x="684.0" y="25.1" text-anchor="end" fill="var(--red)">MS 2027 avg: 5.2</text><circle cx="552.0" cy="58.6" r="3" fill="var(--ink)"/><text class="ax sm" x="552.0" y="50.6" text-anchor="middle">4.9</text></svg>
+      <figcaption>The rate rose to 4.9% in October as employment fell 43,600, the second consecutive fall, and participation
+      eased to 66.6%. Morgan Stanley forecasts 4.7% for the December quarter, an average of 5.2% in 2027 and 5.4% in 2028. NAB forecasts 5.4% by
+      December 2027 and a 5.5% peak in early 2028, against a 5.1% peak in the RBA's November forecasts.
+      September has been revised to 4.7%.</figcaption>
+    </figure>
+    <figure>
+      <h3>Cotality home values, month on month</h3>
+      <svg viewBox="0 0 700 160" class="chart" role="img" aria-label="Cotality home values, month on month"><line class="grid" x1="46" y1="122.8" x2="700" y2="122.8"/><text class="ax" x="40" y="126.3" text-anchor="end">-2.0</text><line class="grid" x1="46" y1="99.9" x2="700" y2="99.9"/><text class="ax" x="40" y="103.4" text-anchor="end">-1.5</text><line class="grid" x1="46" y1="77.0" x2="700" y2="77.0"/><text class="ax" x="40" y="80.5" text-anchor="end">-1.0</text><line class="grid" x1="46" y1="54.1" x2="700" y2="54.1"/><text class="ax" x="40" y="57.6" text-anchor="end">-0.5</text><line class="grid" x1="46" y1="31.2" x2="700" y2="31.2"/><text class="ax" x="40" y="34.7" text-anchor="end">0.0</text><rect x="58.0" y="31.17" width="68.0" height="22.92" fill="var(--red)"/><text class="ax sm" x="92.0" y="66.1" text-anchor="middle">-0.5</text><text class="ax" x="92.0" y="148" text-anchor="middle">May</text><rect x="150.0" y="31.17" width="68.0" height="41.25" fill="var(--red)"/><text class="ax sm" x="184.0" y="84.4" text-anchor="middle">-0.9</text><text class="ax" x="184.0" y="148" text-anchor="middle">Jun</text><rect x="242.0" y="31.17" width="68.0" height="55.00" fill="var(--red)"/><text class="ax sm" x="276.0" y="98.2" text-anchor="middle">-1.2</text><text class="ax" x="276.0" y="148" text-anchor="middle">Jul</text><rect x="334.0" y="31.17" width="68.0" height="59.58" fill="var(--red)"/><text class="ax sm" x="368.0" y="102.8" text-anchor="middle">-1.3</text><text class="ax" x="368.0" y="148" text-anchor="middle">Aug</text><rect x="426.0" y="31.17" width="68.0" height="64.17" fill="var(--red)"/><text class="ax sm" x="460.0" y="107.3" text-anchor="middle">-1.4</text><text class="ax" x="460.0" y="148" text-anchor="middle">Sep</text><rect x="518.0" y="31.17" width="68.0" height="68.75" fill="var(--red)"/><text class="ax sm" x="552.0" y="111.9" text-anchor="middle">-1.5</text><text class="ax" x="552.0" y="148" text-anchor="middle">Oct</text><rect x="610.0" y="31.17" width="68.0" height="77.92" fill="var(--red)"/><text class="ax sm" x="644.0" y="121.1" text-anchor="middle">-1.7</text><text class="ax" x="644.0" y="148" text-anchor="middle">Nov</text><line x1="46" y1="31.17" x2="690" y2="31.17" stroke="var(--ink)" stroke-width="1"/></svg>
+      <figcaption>November's 1.7% fall was the largest on record and the eighth consecutive monthly decline. Capital city
+      values are 10% below the February peak, with Perth (-12.0%), Sydney (-11.9%) and Brisbane (-11.7%) down the most.
+      NAB's 23 November Forward View dates the peak to March 2026 rather than February, and expects a 14% peak to trough fall.
+      This chart now uses the series in Morgan Stanley's heatmap, which shows larger falls from May to October than the national
+      index carried in the November edition.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Australian cycle board</h2><span class="asat">Vantage prototype &middot; thresholds not yet calibrated</span></div>
+  <p class="note" style="margin-bottom:18px">Twelve series grouped the way ClearBridge groups the United States, read against their own history rather than a model. This is a discipline for asking the same question every month, not a forecast. Each reading carries its own reference month.</p>
+  <div class="vb"><div class="vb__grp"><h4>Consumer</h4><table class="tbl tbl--vb"><tbody>
+  <tr><th scope="row"><span class="light light--r"></span>Consumer confidence</th><td class="num strong">78</td><td class="note">November, from 80; about 22% below average</td></tr>
+  <tr><th scope="row"><span class="light light--a"></span>Household consumption</th><td class="num strong">+0.5% q/q</td><td class="note">September quarter, essentials only</td></tr>
+  <tr><th scope="row"><span class="light light--a"></span>Building approvals</th><td class="num strong">-1.1% m/m</td><td class="note">October, after +5.1% in September</td></tr>
+  <tr><th scope="row"><span class="light light--r"></span>Unemployment</th><td class="num strong">4.9%</td><td class="note">October, employment down 43,600</td></tr>
+  <tr><th scope="row"><span class="light light--r"></span>Dwelling values</th><td class="num strong">-1.7% m/m</td><td class="note">November, largest fall on record</td></tr>
+  </tbody></table></div><div class="vb__grp"><h4>Business</h4><table class="tbl tbl--vb"><tbody>
+  <tr><th scope="row"><span class="light light--r"></span>NAB business conditions</th><td class="num strong">-1.6</td><td class="note">October, from -0.9</td></tr>
+  <tr><th scope="row"><span class="light light--r"></span>NAB business confidence</th><td class="num strong">-15.3</td><td class="note">October, fourth straight fall</td></tr>
+  <tr><th scope="row"><span class="light light--g"></span>Business investment</th><td class="num strong">+6.6% q/q</td><td class="note">September quarter, data centres and energy</td></tr>
+  <tr><th scope="row"><span class="light light--r"></span>Iron ore, Dalian</th><td class="num strong">-16.3% CYTD</td><td class="note">CNY669/t, up 0.5% in November</td></tr>
+  </tbody></table></div><div class="vb__grp"><h4>Financial</h4><table class="tbl tbl--vb"><tbody>
+  <tr><th scope="row"><span class="light light--r"></span>Cash rate</th><td class="num strong">4.85%</td><td class="note">Next decision 8 December</td></tr>
+  <tr><th scope="row"><span class="light light--g"></span>Housing credit</th><td class="num strong">+0.4% m/m</td><td class="note">October, unchanged pace</td></tr>
+  <tr><th scope="row"><span class="light light--g"></span>Business credit</th><td class="num strong">+0.6% m/m</td><td class="note">October, from +0.8%</td></tr>
+  </tbody></table></div></div>
+  <p class="note" style="margin-top:14px">NAB profitability is replaced this month by ABS private business investment, as the October profitability reading was not available at the time of writing. Iron ore moves to the Dalian futures price used in the Morgan Stanley weekly sheet.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Central banks</h2><span class="asat">sourced from each bank &middot; to 30 Nov 2026</span></div>
+  <div class="tblwrap">
+  <table class="tbl tbl--cb">
+    <thead><tr><th>Bank</th><th class="num">Policy rate</th><th>Bias</th><th class="num">Last</th><th class="num">Next</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Reserve Bank of Australia<span class="note">Raised 25 basis points on 3 November on a six to three vote and removed the reference to further increases from its statement. ASX futures price no change on 8 December and a first cut fully priced by July 2027.</span></th><td class="num strong">4.85</td><td><span class="bias bias--hold">Hold</span></td><td class="num">3 Nov</td><td class="num">8 Dec</td></tr>
+    <tr><th scope="row">US Federal Reserve<span class="note">No November meeting. October CPI rose 0.4% in the month and core 0.3%, both above forecast, and Governor Waller has floated a 50 basis point move. Futures price about 90% for a rise on 9 December.</span></th><td class="num strong">4.00</td><td><span class="bias bias--tight">Tightening</span></td><td class="num">28 Oct</td><td class="num">9 Dec</td></tr>
+    <tr><th scope="row">European Central Bank<span class="note">No November meeting. Euro area inflation rose to 4.0% in October on the flash estimate, the highest in three years, and Bundesbank President Nagel said on 3 November that a December rise is very likely necessary.</span></th><td class="num strong">2.50</td><td><span class="bias bias--lean">Hold / tightening</span></td><td class="num">29 Oct</td><td class="num">17 Dec</td></tr>
+    <tr><th scope="row">Bank of Japan<span class="note">No November meeting. Held at 1.25% on 30 October on an 8 to 1 vote, with Takata proposing 1.50%.</span></th><td class="num strong">1.25</td><td><span class="bias bias--lean">Hold / tightening</span></td><td class="num">30 Oct</td><td class="num">18 Dec</td></tr>
+    <tr><th scope="row">Bank of England<span class="note">Raised 25 basis points on 5 November on an eight to one vote, with Mann voting for 50, its first increase in more than three years. UK CPI rose to 3.6% in October on motor fuels and an earlier tobacco duty rise, while core held at 2.8%.</span></th><td class="num strong">4.00</td><td><span class="bias bias--tight">Tightening</span></td><td class="num">5 Nov</td><td class="num">Dec</td></tr>
+    <tr><th scope="row">Bank of Canada<span class="note">No November meeting. CPI held at 3.1% in October, with CPI excluding food and energy at 1.8%, and unemployment rose to 6.7%. RBC still expects a rise to 2.75% on 9 December. Governor Macklem will step down in June 2027.</span></th><td class="num strong">2.50</td><td><span class="bias bias--tight">Tightening</span></td><td class="num">28 Oct</td><td class="num">9 Dec</td></tr>
+    <tr><th scope="row">Reserve Bank of New Zealand<span class="note">No November meeting. Held at 2.75% on 28 October on a 4 to 3 vote, and Chief Economist Paul Conway said on 10 November that further tightening is likely, conditional on the outlook.</span></th><td class="num strong">2.75</td><td><span class="bias bias--lean">Hold / tightening</span></td><td class="num">28 Oct</td><td class="num">9 Dec</td></tr>
+    <tr><th scope="row">People's Bank of China<span class="note">Moved its main policy rate from the seven day reverse repo (1.40%) to a daily overnight reverse repo at 1.25% from 2 November. Loan prime rates held at 3.00% and 3.50% for an eighteenth month on 20 November.</span></th><td class="num strong">1.25</td><td><span class="bias bias--ease">Easing</span></td><td class="num">20 Nov</td><td class="num">21 Dec</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:14px">Policy rate is the upper bound of the target range for the Federal Reserve, the deposit facility rate for the ECB and, from this edition, the overnight reverse repo rate for the PBoC (the seven day rate of 1.40% was shown previously). Three banks are shown as borderline hold with a tightening bias on the criterion of an explicit dissent or committee vote in favour of a rise: the ECB (on Nagel's statement and October inflation), the Bank of Japan (one dissent) and the RBNZ (three of seven). The RBA moves to Hold after removing its tightening language. The Federal Reserve moves to Tightening on futures pricing of about 90%. Bank of England December date to be confirmed.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Global growth</h2><span class="asat">IMF World Economic Outlook &middot; 13 Oct 2026</span></div>
+  <figure>
+    <h3>Real GDP growth, calendar year</h3>
+    <svg viewBox="0 0 700 160" class="chart" role="img" aria-label="IMF real GDP growth forecasts"><line class="grid" x1="46" y1="132.0" x2="700" y2="132.0"/><text class="ax" x="40" y="135.5" text-anchor="end">0</text><line class="grid" x1="46" y1="104.5" x2="700" y2="104.5"/><text class="ax" x="40" y="108.0" text-anchor="end">2</text><line class="grid" x1="46" y1="77.0" x2="700" y2="77.0"/><text class="ax" x="40" y="80.5" text-anchor="end">4</text><line class="grid" x1="46" y1="49.5" x2="700" y2="49.5"/><text class="ax" x="40" y="53.0" text-anchor="end">6</text><line class="grid" x1="46" y1="22.0" x2="700" y2="22.0"/><text class="ax" x="40" y="25.5" text-anchor="end">8</text><rect x="65.3" y="83.9" width="20" height="48.1" fill="var(--rule2)"/><text class="ax sm" x="75.3" y="79.9" text-anchor="middle">3.5</text><rect x="86.3" y="89.4" width="20" height="42.6" fill="var(--accent)"/><text class="ax sm" x="96.3" y="85.4" text-anchor="middle">3.1</text><rect x="107.3" y="85.2" width="20" height="46.8" fill="var(--ink)"/><text class="ax sm" x="117.3" y="81.2" text-anchor="middle">3.4</text><text class="ax" x="96.3" y="148" text-anchor="middle">Global</text><rect x="157.9" y="104.5" width="20" height="27.5" fill="var(--rule2)"/><text class="ax sm" x="167.9" y="100.5" text-anchor="middle">2.0</text><rect x="178.9" y="105.9" width="20" height="26.1" fill="var(--accent)"/><text class="ax sm" x="188.9" y="101.9" text-anchor="middle">1.9</text><rect x="199.9" y="110.0" width="20" height="22.0" fill="var(--ink)"/><text class="ax sm" x="209.9" y="106.0" text-anchor="middle">1.6</text><text class="ax" x="188.9" y="148" text-anchor="middle">Australia</text><rect x="250.4" y="100.4" width="20" height="31.6" fill="var(--rule2)"/><text class="ax sm" x="260.4" y="96.4" text-anchor="middle">2.3</text><rect x="271.4" y="100.4" width="20" height="31.6" fill="var(--accent)"/><text class="ax sm" x="281.4" y="96.4" text-anchor="middle">2.3</text><rect x="292.4" y="100.4" width="20" height="31.6" fill="var(--ink)"/><text class="ax sm" x="302.4" y="96.4" text-anchor="middle">2.3</text><text class="ax" x="281.4" y="148" text-anchor="middle">US</text><rect x="343.0" y="63.2" width="20" height="68.8" fill="var(--rule2)"/><text class="ax sm" x="353.0" y="59.2" text-anchor="middle">5.0</text><rect x="364.0" y="70.1" width="20" height="61.9" fill="var(--accent)"/><text class="ax sm" x="374.0" y="66.1" text-anchor="middle">4.5</text><rect x="385.0" y="77.0" width="20" height="55.0" fill="var(--ink)"/><text class="ax sm" x="395.0" y="73.0" text-anchor="middle">4.0</text><text class="ax" x="374.0" y="148" text-anchor="middle">China</text><rect x="435.6" y="115.5" width="20" height="16.5" fill="var(--rule2)"/><text class="ax sm" x="445.6" y="111.5" text-anchor="middle">1.2</text><rect x="456.6" y="116.9" width="20" height="15.1" fill="var(--accent)"/><text class="ax sm" x="466.6" y="112.9" text-anchor="middle">1.1</text><rect x="477.6" y="115.5" width="20" height="16.5" fill="var(--ink)"/><text class="ax sm" x="487.6" y="111.5" text-anchor="middle">1.2</text><text class="ax" x="466.6" y="148" text-anchor="middle">Euro area</text><rect x="528.1" y="115.5" width="20" height="16.5" fill="var(--rule2)"/><text class="ax sm" x="538.1" y="111.5" text-anchor="middle">1.2</text><rect x="549.1" y="122.4" width="20" height="9.6" fill="var(--accent)"/><text class="ax sm" x="559.1" y="118.4" text-anchor="middle">0.7</text><rect x="570.1" y="122.4" width="20" height="9.6" fill="var(--ink)"/><text class="ax sm" x="580.1" y="118.4" text-anchor="middle">0.7</text><text class="ax" x="559.1" y="148" text-anchor="middle">Japan</text><rect x="620.7" y="24.8" width="20" height="107.2" fill="var(--rule2)"/><text class="ax sm" x="630.7" y="20.8" text-anchor="middle">7.8</text><rect x="641.7" y="35.8" width="20" height="96.2" fill="var(--accent)"/><text class="ax sm" x="651.7" y="31.8" text-anchor="middle">7.0</text><rect x="662.7" y="35.8" width="20" height="96.2" fill="var(--ink)"/><text class="ax sm" x="672.7" y="31.8" text-anchor="middle">7.0</text><text class="ax" x="651.7" y="148" text-anchor="middle">India</text></svg>
+    <div class="key"><span><i style="background:var(--rule2)"></i>2025</span>
+      <span><i style="background:var(--accent)"></i>2026 forecast</span>
+      <span><i style="background:var(--ink)"></i>2027 forecast</span></div>
+    <figcaption>The Fund has global growth slowing to 3.1% in 2026 from 3.5% in 2025, 0.1 point above its
+    July estimate, before a recovery to 3.4% in 2027. Advanced economies were lifted 0.4 points to 2.1% for 2026, with
+    the euro area up 0.2 to 1.1% and Germany up 0.6 to 1.3%. China was trimmed 0.1 point in both years to 4.5% and
+    4.0%, while India was raised 0.6 to 7.0% for 2026. Australia is 1.9% for 2026, unchanged from July, and 1.6% for
+    2027, down 0.1. Global headline inflation is projected at 4.7% in 2026 and 4.1% in 2027, the latter 0.2 points above
+    July. The oil assumption averages US$95.74 a barrel in 2026 and US$87.39 in 2027, against roughly US$89 and US$78 in
+    July, with shipping through the Strait of Hormuz assumed to resume in March 2027. World trade volume growth was
+    raised 1.1 points to 4.6% for 2026. India is shown on a fiscal year basis; on calendar years the Fund has 7.4% for
+    2026 and 7.0% for 2027. Australia is from the IMF DataMapper, as Table 1.1 does not list it.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>United States cycle</h2><span class="asat">ClearBridge Recession Dashboard &middot; 31 Oct 2026</span></div>
+  <div class="cb">
+    <div class="cb__grp"><h4>Consumer</h4><ul><li><span class="light light--g"></span>Housing permits</li><li><span class="light light--r"></span>Job sentiment</li><li><span class="light light--g"></span>Jobless claims</li><li><span class="light light--g"></span>Retail sales</li><li><span class="light light--g"></span>Wage growth</li></ul></div><div class="cb__grp"><h4>Business activity</h4><ul><li><span class="light light--g"></span>Commodities</li><li><span class="light light--g"></span>ISM new orders</li><li><span class="light light--g"></span>Profit margins</li><li><span class="light light--g"></span>Truck shipments</li></ul></div><div class="cb__grp"><h4>Financial</h4><ul><li><span class="light light--g"></span>Credit spreads</li><li><span class="light light--g"></span>Money supply</li><li><span class="light light--g"></span>Yield curve</li></ul></div>
+    <div class="cb__overall"><span class="light light--g" style="width:14px;height:14px"></span>
+      <b>Overall signal: expansion.</b>
+      <span class="note">The 31 October update, published by Franklin Templeton, shows no indicator changes from
+      September: eleven of twelve variables green and job sentiment the sole recession reading. The data released since supports
+      that reading. The second estimate lifted September quarter GDP growth to 4.3% annualised, October payrolls rose 165,000 and
+      unemployment was 4.1%, while core PCE inflation was 3.3% over the year.</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">The ICE BofA United States high yield spread was 351 basis points on 1 December, 7 basis points wider than at the end of October, so the credit spreads indicator shows no sign of stress from the November technology sell-off. The S&amp;P 500 trades on 17.1 times forward earnings (FactSet, 20 November), below its five year average of 19.8 and ten year average of 19.1.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Markets</h2><span class="asat">Morgan Stanley, Bloomberg &middot; 30 Nov 2026</span></div>
+  <div class="mkts"><div class="mkt"><h4>Equities</h4><table class="tbl tbl--mkt"><thead><tr><th>&nbsp;</th><th class="num">Last</th><th class="num">1 mth</th><th class="num">CYTD</th><th></th></tr></thead><tbody><tr><th scope="row">S&amp;P/ASX 200</th><td class="num">8,929</td><td class="num"><span class="pos">+0.2</span></td><td class="num"><span class="pos">+2.5</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--pos" style="width:1%"></i></span></td></tr><tr><th scope="row">S&amp;P 500</th><td class="num">7,345</td><td class="num"><span class="neg">-3.1</span></td><td class="num"><span class="pos">+7.3</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:12%"></i></span></td></tr><tr><th scope="row">Nikkei</th><td class="num">60,071</td><td class="num"><span class="neg">-5.1</span></td><td class="num"><span class="pos">+19.3</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:20%"></i></span></td></tr><tr><th scope="row">Hang Seng</th><td class="num">22,902</td><td class="num"><span class="neg">-1.7</span></td><td class="num"><span class="neg">-10.6</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:7%"></i></span></td></tr></tbody></table></div><div class="mkt"><h4>Rates and credit</h4><table class="tbl tbl--mkt"><thead><tr><th>&nbsp;</th><th class="num">Last</th><th class="num">1 mth</th><th class="num">CYTD</th><th></th></tr></thead><tbody><tr><th scope="row">Australian 10yr yield</th><td class="num">4.84%</td><td class="num"><span class="neg">-0.28</span></td><td class="num"><span class="pos">+0.10</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:1%"></i></span></td></tr><tr><th scope="row">US 10yr yield</th><td class="num">4.92%</td><td class="num"><span class="pos">+0.00</span></td><td class="num"><span class="pos">+0.76</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--pos" style="width:1%"></i></span></td></tr><tr><th scope="row">RBA cash rate</th><td class="num">4.85%</td><td class="num"><span class="neg">+0.25</span></td><td class="num"><span class="neg">+1.25</span></td><td class="barcell"></td></tr><tr><th scope="row">Fed funds, upper</th><td class="num">4.00%</td><td class="num"><span class="neg">+0.00</span></td><td class="num"><span class="neg">+0.25</span></td><td class="barcell"></td></tr><tr><th scope="row">US high yield spread</th><td class="num">351bp</td><td class="num"><span class="neg">+0.07</span></td><td class="num">n/a</td><td class="barcell"><span class="bar"><i class="bar__f bar__f--pos" style="width:1%"></i></span></td></tr></tbody></table></div><div class="mkt"><h4>Currency and commodities</h4><table class="tbl tbl--mkt"><thead><tr><th>&nbsp;</th><th class="num">Last</th><th class="num">1 mth</th><th class="num">CYTD</th><th></th></tr></thead><tbody><tr><th scope="row">AUD/USD</th><td class="num">0.665</td><td class="num"><span class="neg">-6.0</span></td><td class="num"><span class="neg">-0.9</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:24%"></i></span></td></tr><tr><th scope="row">Brent crude</th><td class="num">US$91</td><td class="num"><span class="neg">-17.1</span></td><td class="num"><span class="pos">+50.7</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:68%"></i></span></td></tr><tr><th scope="row">Iron ore, Dalian</th><td class="num">CNY669</td><td class="num"><span class="pos">+0.5</span></td><td class="num"><span class="neg">-16.3</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--pos" style="width:2%"></i></span></td></tr><tr><th scope="row">Gold</th><td class="num">US$3,654</td><td class="num"><span class="neg">-6.4</span></td><td class="num"><span class="neg">-16.0</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:26%"></i></span></td></tr><tr><th scope="row">Copper, COMEX</th><td class="num">US$5.46/lb</td><td class="num"><span class="neg">-15.4</span></td><td class="num">n/a</td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:62%"></i></span></td></tr><tr><th scope="row">S&amp;P GSCI (AUD)</th><td class="num">8,396</td><td class="num"><span class="neg">-7.4</span></td><td class="num"><span class="pos">+43.0</span></td><td class="barcell"><span class="bar"><i class="bar__f bar__f--neg" style="width:30%"></i></span></td></tr></tbody></table></div></div>
+  <p class="note" style="margin-top:16px">Levels at the 30 November close, price returns for equities. Yields, the cash rate and the high yield spread move in percentage points; a cash rate rise shows in red. Asset class returns sit on the <a href="benchmark-data.html">Benchmark Data</a> page. Sources: Morgan Stanley Australia Macro+ (The Monthly, 1 December 2026) for the ASX 200 and Australian yields; Morgan Stanley Wealth Management Weekly Asset Class Performance Sheet (month end returns to 30 November) for currency, Brent, gold, iron ore and the S&amp;P GSCI, so these match the Monthly Advisor Brief; Yahoo Finance for the S&amp;P 500, Nikkei, Hang Seng, US 10 year and COMEX copper; ICE BofA via FRED for the high yield spread. Brent and the AUD are on the weekly sheet's basis this month (the November edition used the expiring December Brent contract), so the one month changes do not chain exactly from last month's levels. Iron ore is now the Dalian contract in yuan, and the S&amp;P GSCI replaces the CRB index; copper is shown on the COMEX contract in place of the LME price, with no calendar year figure.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Valuation and earnings</h2><span class="asat">Morgan Stanley, Betashares &middot; 30 Nov 2026</span></div>
+  <div class="grid2">
+    <figure>
+      <h3>ASX 200 twelve-month forward P/E</h3>
+      <svg viewBox="0 0 700 100" class="chart" role="img" aria-label="ASX 200 forward P/E"><rect x="46" y="37" width="574" height="18" fill="var(--band)"/><line x1="254.1" y1="32" x2="254.1" y2="60" stroke="var(--muted)" stroke-width="1.6"/><text class="ax" x="254.1" y="76" text-anchor="middle">long-run 14.9</text><line x1="368.9" y1="32" x2="368.9" y2="60" stroke="var(--muted)" stroke-width="1.6"/><text class="ax" x="368.9" y="76" text-anchor="middle">10yr 16.5</text><rect x="46" y="41" width="365.9" height="10" fill="var(--ink)"/><circle cx="411.9" cy="46" r="6" fill="var(--amber)"/><text class="num lg" x="411.9" y="26" text-anchor="middle">17.1x</text><text class="ax" x="44" y="76">12x</text><text class="ax" x="620" y="76" text-anchor="end">20x</text></svg>
+      <figcaption>The multiple eased to 17.1 times from 17.4 in November, 4% above Morgan Stanley's ten year average of 16.5,
+      as forward earnings were upgraded 1.0% and prices were little changed. Price to book is 2.4 times, return on equity 13.8%
+      and the forward dividend yield 3.5%. Morgan Stanley puts the forward earnings yield 1.0 percentage point above the ten year
+      bond yield, against a long-run average gap of 1.9. Resources trade on 12.5 times, Financials 18.5, Industrials ex Financials
+      22.5 and Technology 32.5 after November's rally, with Energy the cheapest sector at 9.9 times. Morgan Stanley notes the
+      ASX 200's valuation discount to the US has closed, with a relative P/E of 100.6% against an average of 91.8%.</figcaption>
+    </figure>
+    <figure>
+      <h3>Consensus EPS growth, revision drift</h3>
+      <table class="tbl" style="margin-top:10px">
+        <thead><tr><th></th><th class="num">Current</th><th class="num">Last edition</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FY26 growth</th><td class="num strong">13.5</td><td class="num">13.2</td><td class="num"><span class="pos">+0.3</span></td></tr>
+          <tr><th scope="row">FY27 growth</th><td class="num strong">5.2</td><td class="num">6.9</td><td class="num"><span class="neg">-1.7</span></td></tr>
+          <tr><th scope="row">FY28 growth</th><td class="num strong">8.9</td><td class="num">8.2</td><td class="num"><span class="pos">+0.7</span></td></tr>
+          <tr><th scope="row">FY29 growth</th><td class="num strong">6.6</td><td class="num">5.9</td><td class="num"><span class="pos">+0.7</span></td></tr>
+          <tr><th scope="row">Revision ratio FY1, latest (3m average)</th><td class="num strong">-15.3</td><td class="num">-4.0</td><td class="num">(-7.9)</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Consensus FY27 earnings growth fell to 5.2%, which Morgan Stanley reports as down from 6.6% (the November
+      edition showed 6.9%), while FY28 and FY29 were lifted to 8.9% and 6.6%. The pattern points to earnings being pushed out a year
+      rather than removed. The FY1 revision ratio fell to minus 15.3% from minus 4.0%, its weakest reading on this page, with a
+      three month average of minus 7.9%, so cuts are running well ahead of upgrades.</figcaption>
+    </figure>
+    <figure class="span2">
+      <h3>Australia against the world</h3>
+      <svg viewBox="0 0 700 175" class="chart" role="img" aria-label="Australia against global equities"><line class="grid" x1="46" y1="130.0" x2="700" y2="130.0"/><text class="ax" x="40" y="133.5" text-anchor="end">0</text><line class="grid" x1="46" y1="103.8" x2="700" y2="103.8"/><text class="ax" x="40" y="107.2" text-anchor="end">5</text><line class="grid" x1="46" y1="77.5" x2="700" y2="77.5"/><text class="ax" x="40" y="81.0" text-anchor="end">10</text><line class="grid" x1="46" y1="51.2" x2="700" y2="51.2"/><text class="ax" x="40" y="54.8" text-anchor="end">15</text><line class="grid" x1="46" y1="25.0" x2="700" y2="25.0"/><text class="ax" x="40" y="28.5" text-anchor="end">20</text><rect x="105.0" y="37.08" width="70" height="92.92" fill="var(--accent)"/><text class="num lg" x="140.0" y="31.1" text-anchor="middle">17.7</text><text class="ax" x="140.0" y="145" text-anchor="middle">Australia</text><rect x="215.0" y="52.30" width="70" height="77.70" fill="var(--ink)"/><text class="num lg" x="250.0" y="46.3" text-anchor="middle">14.8</text><text class="ax" x="250.0" y="145" text-anchor="middle">Global</text><rect x="435.0" y="88.00" width="70" height="42.00" fill="var(--accent)"/><text class="num lg" x="470.0" y="82.0" text-anchor="middle">8</text><text class="ax" x="470.0" y="145" text-anchor="middle">Australia</text><rect x="545.0" y="46.00" width="70" height="84.00" fill="var(--ink)"/><text class="num lg" x="580.0" y="40.0" text-anchor="middle">16</text><text class="ax" x="580.0" y="145" text-anchor="middle">Global</text><line class="div" x1="350" y1="25" x2="350" y2="130"/><text class="ax" x="195" y="165" text-anchor="middle">Forward P/E (x)</text><text class="ax" x="525" y="165" text-anchor="middle">Forward EPS growth to end 2027 (%)</text></svg>
+      <figcaption>The premium for Australian shares widened as global multiples fell. Betashares, at 30 November, has the local
+      market on 17.7 times forward earnings against 14.8 for global equities, a 19.5% premium, up from 13% a month earlier. The global
+      multiple fell 5.5% in November as AI-related technology sold off, while the Australian multiple slipped 0.8%. Forward earnings
+      are expected to grow 8.0% in Australia against 16% globally, and rose 1.0% and 3.0% respectively in November. Morgan Stanley puts
+      the ASX 200 on 17.1 times using its own universe and forward window, so the relative gap is the point rather than the absolute
+      level.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Risk register</h2><span class="asat">reviewed monthly</span></div>
+  <div class="risks">
+    <div class="risk risk--hi"><h4><span>Elevated</span>Bond yields and the discount rate</h4>
+      <p>The US 10 year swung between 4.84% and about 5.15% in November and closed near 4.92%, 0.76 points above the start of the year. Futures price about 90% for a Federal Reserve rise on 9 December, and the Bank of England raised to 4.00%. The Australian 10 year fell to about 4.84% as the market moved toward an RBA peak.</p></div>
+    <div class="risk risk--hi"><h4><span>Elevated</span>Australian housing correction</h4>
+      <p>Capital city values fell a record 1.7% in November and are 10% below the February peak, with sales 27.6% lower than a year earlier. SQM Research forecasts a 17% peak to trough fall by the end of 2027, Commonwealth Bank economists 15% and NAB 14%, up from 11%. Mortgage interest costs rose 24% over the year to the September quarter.</p></div>
+    <div class="risk risk--hi"><h4><span>Elevated</span>Labour market and household spending</h4>
+      <p>Unemployment rose to 4.9% in October after two consecutive falls in employment totalling about 80,000. Household consumption rose only 0.5% in the September quarter, all of it in essentials, as the saving ratio fell to 5.1%. NAB business confidence fell to minus 15.3. NAB forecasts unemployment of 5.5% by early 2028.</p></div>
+    <div class="risk risk--hi"><h4><span>Elevated</span>AI spending and technology concentration</h4>
+      <p>The Nasdaq 100 fell 11.0% and Nvidia 33.2% over two months, with Nvidia's leadership change and a reported SEC review of its accounting adding company risk to the sector. Goldman Sachs forecasts hyperscaler capital spending of US$1.2 trillion in 2027, up about 50%, so the pace and financing of that spending remains the key question for US earnings.</p></div>
+    <div class="risk risk--md"><h4><span>Watch</span>Energy and the Strait of Hormuz</h4>
+      <p>Brent fell 17.1% to about US$91 in November but is still 50.7% higher for the calendar year. Australian automotive fuel rose a further 6.2% in October CPI, and UK diesel reached a record 199.5 pence a litre. Lowered from Elevated this month on the fall in oil.</p></div>
+    <div class="risk risk--lo"><h4><span>Upside</span>United States earnings delivery</h4>
+      <p>FactSet puts September quarter S&amp;P 500 earnings growth at 32.9%, a third straight quarter above 25%, and 46 companies have issued positive guidance for the December quarter against 36 negative. The S&amp;P 500 forward P/E of 17.1 is its lowest in more than three years.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Structural: the productivity gap</h2><span class="asat">Ausbil, Jim Chronis &middot; 7 May 2026 &middot; updated twice yearly</span></div>
+  <p>Australian productivity has been flat at 0% since 2022 while United States productivity has run
+  at 2% or better for five years, a gap Chronis illustrated as the difference between travelling at
+  60 and 100 kilometres an hour. Unit labour costs have grown around 5% annually over the past two
+  years against 2% in the United States, which makes the inflation target structurally harder for
+  the RBA to reach and sustains restrictive policy independently of where the cycle sits.</p>
+  <p>Government spending sits at roughly 28% of GDP with investment at only 5%, maintaining the
+  existing capital stock rather than adding productive capacity, while consumption including the
+  NDIS continues to grow and crowd it out. Ausbil expects GDP to slow from 2.3% to around 1.8% and
+  remain below trend until a private sector led pickup in the second half of 2027, which Chronis
+  characterises as a moderation rather than a contraction. The 2025-26 financial year came in at
+  2.4%, ahead of that path, while annual growth slowed to 1.9% in the September quarter. Ausbil has not yet
+  published its November update, so this section will be refreshed when it does.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><h2>Next six weeks</h2><span class="asat">from 3 Dec 2026</span></div>
+  <div class="cal">
+    <div><span class="d">3 Dec</span><span class="e">Jensen Huang at US Senate hearing</span></div>
+    <div><span class="d">8 Dec</span><span class="e">RBA decision</span></div>
+    <div><span class="d">9 Dec</span><span class="e">FOMC, Bank of Canada and RBNZ decisions</span></div>
+    <div><span class="d">10 Dec</span><span class="e">US CPI, November</span></div>
+    <div><span class="d">16 Dec</span><span class="e">UK CPI, November</span></div>
+    <div><span class="d">17 Dec</span><span class="e">ECB decision</span></div>
+    <div><span class="d">18 Dec</span><span class="e">Bank of Japan decision</span></div>
+  </div>
+  <p class="note" style="margin-top:12px">US decision dates are shown on US time. The November ABS labour force and the Bank of England December decision dates are to be confirmed.</p>
+</section>
+
+<footer>
+  <p>This edition uses the Morgan Stanley Australia Macro+ House View (A Record Downturn) and The Monthly (Size Divergence Continues), both of 1 December, for Australian data, forecasts, valuation and earnings, and the Morgan Stanley Wealth Management Weekly Asset Class Performance Sheet for month end returns to 30 November 2026. The Australia against the world comparison uses Betashares Market Trends for December, with readings at 30 November. Global growth uses the IMF World Economic Outlook of 13 October, unchanged.</p>
+  <p>Sources: Morgan Stanley Australia Macro+ (House View and The Monthly, 1 December 2026), Morgan Stanley Wealth Management (Weekly Asset Class Performance Sheet, 30 November 2026), ClearBridge Investments via Franklin Templeton (Recession Risk Dashboard, 31 October 2026), International Monetary Fund (World Economic Outlook, 13 October 2026, and DataMapper), Betashares (Market Trends, December 2026; Global market turmoil, 25 November 2026), FactSet (Earnings Insight, 20 November 2026), Ausbil Investment Management (Jim Chronis roadshow, 7 May 2026), ABS (national accounts, CPI, labour force and building approvals), RBA (Statement on Monetary Policy and financial aggregates), ASX (30 day interbank cash rate futures, 1 December 2026), Cotality (Home Value Index, reported by the Australian Financial Review, 1 December 2026), NAB Economics (Australian Forward View, 23 November 2026; Economy Watch, 20 and 23 November 2026), NAB Business Survey, Westpac-Melbourne Institute, MacroBusiness, US Bureau of Economic Analysis, US Bureau of Labor Statistics, Eurostat, ONS, Statistics Canada, ICE BofA via FRED, Yahoo Finance, and the Federal Reserve, ECB, Bank of Japan, Bank of England, Bank of Canada, RBNZ and PBoC.</p>
+  <p>Prepared for internal use by Vantage Wealth Management. Forecasts are those of the named
+  research houses and not of Vantage. This page is not investment advice and does not take account
+  of the objectives, financial situation or needs of any person.</p>
+</footer>
+
+</div>
+</body>
+</html>
